@@ -198,7 +198,7 @@
                   {% endform %}
                 </div>
 
-                {%- when block.type == 'text' -%}
+                {%- when block.type -%}
 
                 {%- if block.settings.text != blank -%}
                   <a href="{{ block.settings.link_url }}" class="site-footer__rte{% if section.blocks.size == 1 %} site-footer__single-block--centered{% endif %}">
@@ -962,3 +962,13 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- when block.type == 'text' -%}"
+  to: "{%- when block.type -%}"
+  position: 8061..8084
+{% endcomment %}
